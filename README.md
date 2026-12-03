@@ -1,22 +1,40 @@
-# Helicopter Quiz
+# AeroQuiz — Quiz de Helicópteros
 
-Projeto escolar em HTML, CSS, PHP e MySQL sobre helicópteros.
+Projeto escolar em HTML, CSS, PHP e MySQL.
 
-## Como executar
+## Requisitos
 
-1. Instalar o XAMPP/WAMP/MAMP ou um ambiente PHP com MySQL.
-2. Colocar esta pasta dentro da diretoria web (por exemplo, `htdocs`).
-3. Criar/importar a base de dados executando `database.sql` no phpMyAdmin.
-4. Configurar as credenciais em `config.php`.
-5. Abrir `index.php` no navegador.
+- PHP 8+
+- MySQL ou MariaDB
+- XAMPP/WAMP/MAMP ou servidor Apache equivalente
 
-## Base de dados
+## Instalação
 
-A base de dados contém tabelas para utilizadores, helicópteros, categorias, perguntas, respostas e resultados do quiz.
+1. Copia a pasta do projeto para `htdocs/helicoptero`.
+2. Abre o phpMyAdmin em `http://localhost/phpmyadmin`.
+3. Importa o ficheiro `database.sql`.
+4. Verifica as credenciais da base de dados em `config.php`.
+5. Abre `http://localhost/helicoptero`.
 
-## Painel administrativo
-
-O painel permite gerir helicópteros e perguntas.
+## Conta administrativa
 
 - Utilizador: `admin`
 - Palavra-passe: `admin123`
+
+Importante: altera a palavra-passe antes de colocar o projeto numa plataforma pública.
+
+## Estrutura da base de dados
+
+- `utilizadores`: utilizadores e administradores.
+- `tipos_helicoptero`: tipos e funções das aeronaves.
+- `perguntas`: perguntas e opções do quiz.
+- `resultados`: pontuações obtidas.
+
+## Funcionalidades
+
+- Página inicial com tipos de helicópteros.
+- Quiz com perguntas vindas da base de dados.
+- Cálculo e apresentação do resultado.
+- Painel administrativo protegido por sessão.
+- Gestão de tipos de helicóptero e perguntas.
+- Histórico dos resultados.
