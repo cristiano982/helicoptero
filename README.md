@@ -4,28 +4,24 @@ Projeto escolar em HTML, CSS, PHP e MySQL.
 
 ## Instalação no XAMPP
 
-1. Copie a pasta para `C:\xampp\htdocs\helicoptero`.
-2. Abra o XAMPP e inicie Apache e MySQL.
-3. Aceda a `http://localhost/phpmyadmin` e importe `database.sql`.
-4. Confirme que `config.php` usa utilizador `root` e palavra-passe vazia.
-5. Abra `http://localhost/helicoptero`.
+1. Copia a pasta do projeto para `C:\xampp\htdocs\helicoptero`.
+2. Inicia Apache e MySQL no XAMPP.
+3. Importa `database.sql` através do phpMyAdmin.
+4. Abre `http://localhost/helicoptero`.
 
-## Conta administrativa
+## Contas
 
-- Utilizador: `admin`
-- Palavra-passe: `admin123`
+- Administrador inicial: `admin` / `admin123`.
+- Alunos: cria uma conta em **Criar conta**; as palavras-passe são guardadas com hash.
+- As contas de aluno podem iniciar sessão, fazer o quiz e associar o resultado ao seu perfil.
 
-Caso o phpMyAdmin tenha sido configurado com outra palavra-passe do MySQL, atualize `DB_PASS` em `config.php`. Não publique a conta administrativa com a palavra-passe padrão.
+Se já importaste a base de dados antes, não precisas de a apagar para adicionar esta funcionalidade: a tabela `utilizadores` já existe no esquema atual. Mantém `config.php` ajustado às credenciais locais do MySQL.
 
-## Tabelas
+## Base de dados
 
-- `utilizadores`
-- `tipos_helicoptero`
-- `perguntas`
-- `resultados`
+- `utilizadores`: contas de aluno e administrador.
+- `tipos_helicoptero`: categorias, descrições e funções.
+- `perguntas`: perguntas do quiz e respostas corretas.
+- `resultados`: pontuação, total, data e utilizador (opcional).
 
-## Relações
-
-- Cada pergunta pode pertencer a um tipo de helicóptero.
-- Um resultado pode estar associado opcionalmente a um utilizador.
-- A eliminação de um tipo coloca `tipo_id` das perguntas relacionadas como `NULL`.
+As fotografias são carregadas do Unsplash e precisam de ligação à Internet. Se não carregarem, o conteúdo e as restantes funções do site continuam disponíveis.
