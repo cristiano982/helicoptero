@@ -2,39 +2,30 @@
 
 Projeto escolar em HTML, CSS, PHP e MySQL.
 
-## Requisitos
+## Instalação no XAMPP
 
-- PHP 8+
-- MySQL ou MariaDB
-- XAMPP/WAMP/MAMP ou servidor Apache equivalente
-
-## Instalação
-
-1. Copia a pasta do projeto para `htdocs/helicoptero`.
-2. Abre o phpMyAdmin em `http://localhost/phpmyadmin`.
-3. Importa o ficheiro `database.sql`.
-4. Verifica as credenciais da base de dados em `config.php`.
-5. Abre `http://localhost/helicoptero`.
+1. Copie a pasta para `C:\xampp\htdocs\helicoptero`.
+2. Abra o XAMPP e inicie Apache e MySQL.
+3. Aceda a `http://localhost/phpmyadmin` e importe `database.sql`.
+4. Confirme que `config.php` usa utilizador `root` e palavra-passe vazia.
+5. Abra `http://localhost/helicoptero`.
 
 ## Conta administrativa
 
 - Utilizador: `admin`
 - Palavra-passe: `admin123`
 
-Importante: altera a palavra-passe antes de colocar o projeto numa plataforma pública.
+Caso o phpMyAdmin tenha sido configurado com outra palavra-passe do MySQL, atualize `DB_PASS` em `config.php`. Não publique a conta administrativa com a palavra-passe padrão.
 
-## Estrutura da base de dados
+## Tabelas
 
-- `utilizadores`: utilizadores e administradores.
-- `tipos_helicoptero`: tipos e funções das aeronaves.
-- `perguntas`: perguntas e opções do quiz.
-- `resultados`: pontuações obtidas.
+- `utilizadores`
+- `tipos_helicoptero`
+- `perguntas`
+- `resultados`
 
-## Funcionalidades
+## Relações
 
-- Página inicial com tipos de helicópteros.
-- Quiz com perguntas vindas da base de dados.
-- Cálculo e apresentação do resultado.
-- Painel administrativo protegido por sessão.
-- Gestão de tipos de helicóptero e perguntas.
-- Histórico dos resultados.
+- Cada pergunta pode pertencer a um tipo de helicóptero.
+- Um resultado pode estar associado opcionalmente a um utilizador.
+- A eliminação de um tipo coloca `tipo_id` das perguntas relacionadas como `NULL`.

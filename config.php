@@ -1,5 +1,10 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax'
+    ]);
+}
 
 const DB_HOST = 'localhost';
 const DB_NAME = 'helicoptero';
@@ -11,19 +16,23 @@ try {
         'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
         DB_USER,
         DB_PASS,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false
+        ]
     );
 } catch (PDOException $erro) {
-    die('Erro ao ligar à base de dados: ' . htmlspecialchars($erro->getMessage()));
+    http_response_code(500);
+    exit('Erro ao ligar à base de dados. Confirma que a base foi criada e que o MySQL está ativo.');
 }
 
 function limpar(string $valor): string {
-    return htmlspecialchars(trim($valor), ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars(trim($valor), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 function exigirAdmin(): void {
-    if (empty($_SESSION['admin'])) {
+    if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
         header('Location: login.php');
         exit;
     }
