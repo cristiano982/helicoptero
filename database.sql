@@ -1,3 +1,4 @@
+-- Importante: este script elimina a base de dados helicoptero existente e recria-a.
 DROP DATABASE IF EXISTS helicoptero;
 CREATE DATABASE helicoptero CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE helicoptero;
@@ -27,8 +28,7 @@ CREATE TABLE perguntas (
   opcao_d VARCHAR(150) NOT NULL,
   resposta_correta ENUM('A','B','C','D') NOT NULL,
   tipo_id INT UNSIGNED NULL,
-  CONSTRAINT fk_pergunta_tipo
-    FOREIGN KEY (tipo_id) REFERENCES tipos_helicoptero(id)
+  CONSTRAINT fk_pergunta_tipo FOREIGN KEY (tipo_id) REFERENCES tipos_helicoptero(id)
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
@@ -38,8 +38,7 @@ CREATE TABLE resultados (
   pontuacao INT UNSIGNED NOT NULL,
   total INT UNSIGNED NOT NULL,
   realizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_resultado_utilizador
-    FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id)
+  CONSTRAINT fk_resultado_utilizador FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id)
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
@@ -57,6 +56,6 @@ INSERT INTO perguntas (texto, opcao_a, opcao_b, opcao_c, opcao_d, resposta_corre
 ('Qual recurso é usado no combate a incêndios?', 'Combustível em pó', 'Água e retardante', 'Aterragem a vapor', 'Oxigénio líquido', 'B', 4),
 ('Qual a missão típica de um helicóptero de resgate?', 'Levar passageiros ao aeroporto', 'Buscar e salvar pessoas', 'Transportar correio', 'Lançar satélites', 'B', 5);
 
--- Conta: admin / Palavra-passe: admin123
+-- Conta inicial: admin / admin123. O PHP cria um hash seguro ao primeiro login.
 INSERT INTO utilizadores (nome, username, password_hash, papel) VALUES
-('Administrador', 'admin', '$2y$10$j1uN/PMYj2g1XDXN8eQb3.SsXwJmWmPQVDp8MSB6FJmP6Jv8W3aO.', 'admin');
+('Administrador', 'admin', 'SETUP_REQUIRED', 'admin');
